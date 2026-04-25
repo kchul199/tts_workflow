@@ -1,0 +1,59 @@
+ruleset_name: registry_eval_automation_rules
+version: v1
+description: >
+  Automation rules for architecture registry validation, evaluation gate enforcement,
+  and promotion readiness checks.
+
+rules:
+  - id: validate_registry_entries
+    applies_to:
+      - platform/registry/entries/*.json
+    action: json_schema_validate
+    schema: schemas/architecture_registry.schema.json
+    severity: error
+
+  - id: validate_eval_gate_specs
+    applies_to:
+      - specs/eval_gates/*.yaml
+    action: json_schema_validate
+    schema: schemas/eval_gate.schema.json
+    severity: error
+
+  - id: require_registry_entry_for_architecture_change
+    applies_to:
+      - services/tts/**
+      - config/tts/**
+      - schemas/**
+      - specs/**
+    action: require_pr_reference
+    reference_key: architecture_registry_entry
+    severity: error
+
+  - id: require_rfc_for_architecture_change
+    applies_to:
+      - services/tts/**
+      - config/tts/**
+    action: require_pr_reference
+    reference_key: rfc
+    severity: error
+
+  - id: require_eval_gate_reference_for_promotion
+    applies_to:
+      - platform/registry/entries/*.json
+    action: require_pr_reference
+    reference_key: eval_gate_spec
+    severity: error
+
+  - id: validate_runtime_environment_manifests
+    applies_to:
+      - platform/runtime/environments/*.json
+    action: json_schema_validate
+    schema: schemas/runtime_environment_manifest.schema.json
+    severity: error
+
+  - id: validate_promotion_records
+    applies_to:
+      - platform/runtime/promotions/**/*.json
+    action: json_schema_validate
+    schema: schemas/promotion_record.schema.json
+    severity: error

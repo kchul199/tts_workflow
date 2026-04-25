@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/tts_feedback_event.schema.json",
+  "title": "TTS Feedback Event",
+  "description": "User feedback for a specific synthesis request.",
+  "type": "object",
+  "properties": {
+    "trace_id": {
+      "type": "string",
+      "description": "The unique trace ID associated with the synthesis request."
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Quality score given by the user (1: Poor, 5: Excellent)."
+    },
+    "comment": {
+      "type": "string",
+      "description": "Optional verbal feedback or error description."
+    },
+    "preferred_audio_uri": {
+      "type": "string",
+      "description": "Optional URI to an audio file the user considers 'better' or 'correct'."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Additional context for the feedback (e.g., UI version, user segments)."
+    }
+  },
+  "required": ["trace_id", "score"]
+}

@@ -1,0 +1,13 @@
+service:
+  service_config_name: korean_tts_base
+  architecture_version: v1.0.0
+  model_version: latest_model
+  runtime_profile_default: base
+  checkpoint_path: checkpoints/latest_model.pth
+  trace_dir: runs/traces/tts
+  ssml_asset_base_dir: assets/tts
+  ssml_phoneme_lexicon_path: config/tts/ssml/phoneme_lexicon.yaml
+  trace_retention_days: 7
+  persist_traces: true
+  validate_payloads: true
+  output_dir: runs/serve_outputs

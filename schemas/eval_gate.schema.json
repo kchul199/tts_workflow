@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/eval_gate.schema.json",
+  "title": "TTS Evaluation Gate Spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gate_name",
+    "domain",
+    "version",
+    "profiles",
+    "datasets",
+    "metrics",
+    "promotion_policy"
+  ],
+  "properties": {
+    "gate_name": { "type": "string" },
+    "domain": { "type": "string", "enum": ["tts"] },
+    "version": { "type": "string" },
+    "description": { "type": "string" },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["base", "streaming", "premium", "research"]
+      }
+    },
+    "datasets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offline_eval_set", "runtime_eval_set", "regression_suite"],
+      "properties": {
+        "offline_eval_set": { "type": "string" },
+        "runtime_eval_set": { "type": "string" },
+        "regression_suite": { "type": "string" },
+        "shadow_eval_set": { "type": "string" }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offline", "runtime", "stability"],
+      "properties": {
+        "offline": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/metric_rule" }
+        },
+        "runtime": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/metric_rule" }
+        },
+        "stability": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/metric_rule" }
+        }
+      }
+    },
+    "required_suites": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "promotion_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "must_pass_all_required_metrics",
+        "allow_manual_override",
+        "required_approvals"
+      ],
+      "properties": {
+        "must_pass_all_required_metrics": { "type": "boolean" },
+        "allow_manual_override": { "type": "boolean" },
+        "required_approvals": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "block_on_regression": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "metric_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "direction", "threshold", "required"],
+      "properties": {
+        "name": { "type": "string" },
+        "direction": {
+          "type": "string",
+          "enum": ["max", "min"]
+        },
+        "threshold": {
+          "type": ["number", "integer"]
+        },
+        "required": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+name: korean_dual_path_frontend
+version: v1
+language: ko
+normalization:
+  apply_unicode_normalization: true
+  normalize_numbers: true
+  normalize_dates: true
+  normalize_abbreviations: true
+tokenization:
+  mode: dual_path
+  grapheme_enabled: true
+  jamo_enabled: true
+  phoneme_enabled: false
+max_text_length: 600

@@ -1,0 +1,10 @@
+name: posttrain_reward_opt
+version: v1
+stage_name: reward_optimization
+base_recipe: flow_matching_base_v1
+enabled: true
+rewards:
+  asr_intelligibility: 1.0
+  speaker_similarity: 0.8
+  style_adherence: 0.2
+hard_example_replay: true

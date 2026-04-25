@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/tts_inference_request.schema.json",
+  "title": "TTS Inference Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "runtime_profile", "input_format"],
+  "properties": {
+    "request_id": { "type": "string" },
+    "text": { "type": "string", "minLength": 1 },
+    "input_format": {
+      "type": "string",
+      "enum": ["plain", "ssml"]
+    },
+    "ssml": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "default": "ko" },
+    "speaker_id": { "type": "string" },
+    "reference_audio_uri": { "type": "string" },
+    "style_id": { "type": "string" },
+    "style_text": { "type": "string" },
+    "emotion": { "type": "string" },
+    "output_format": {
+      "type": "string",
+      "enum": ["wav", "flac", "pcm16"]
+    },
+    "runtime_profile": {
+      "type": "string",
+      "enum": ["base", "streaming", "premium", "research"]
+    },
+    "stream": { "type": "boolean" },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trace_id": { "type": "string" },
+        "parent_span_id": { "type": "string" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "input_format": { "const": "plain" }
+        }
+      },
+      "then": {
+        "required": ["text"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "input_format": { "const": "ssml" }
+        }
+      },
+      "then": {
+        "required": ["ssml"]
+      }
+    }
+  ]
+}

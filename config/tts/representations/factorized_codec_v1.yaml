@@ -1,0 +1,11 @@
+name: factorized_codec_representation
+version: v1
+representation_type: factorized_codec
+sample_rate: 24000
+frame_rate: 50.0
+tokenizer_version: tok_v1
+codebooks: 8
+latent_dim: 512
+content_channels: 256
+prosody_channels: 128
+timbre_channels: 128

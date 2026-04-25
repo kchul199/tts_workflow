@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/eval_snapshot.schema.json",
+  "title": "AI Service Evaluation Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "service_name",
+    "domain",
+    "architecture_version",
+    "model_version",
+    "checkpoint_path",
+    "gate_name",
+    "status",
+    "created_at",
+    "metrics"
+  ],
+  "properties": {
+    "service_name": { "type": "string" },
+    "domain": { "type": "string" },
+    "architecture_version": { "type": "string" },
+    "model_version": { "type": "string" },
+    "checkpoint_path": { "type": "string" },
+    "gate_name": { "type": "string" },
+    "gate_version": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["passed", "failed", "partial", "error"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offline": { "type": "object", "additionalProperties": true },
+        "runtime": { "type": "object", "additionalProperties": true },
+        "stability": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "required", "status"],
+        "properties": {
+          "name": { "type": "string" },
+          "required": { "type": "boolean" },
+          "status": {
+            "type": "string",
+            "enum": ["passed", "failed", "skipped", "unavailable"]
+          },
+          "actual": { "type": ["number", "integer", "string", "boolean", "null"] },
+          "threshold": { "type": ["number", "integer", "string", "boolean", "null"] },
+          "direction": { "type": ["string", "null"] },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

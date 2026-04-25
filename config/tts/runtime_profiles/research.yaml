@@ -1,0 +1,12 @@
+name: research
+streaming: false
+sampler_name: experimental_sampler
+sampler_steps: 32
+target_p95_latency_ms: 5000
+max_context_seconds: 90
+chunk_seconds: null
+overlap_seconds: null
+enable_cache: false
+metadata:
+  target_use_case: experimentation
+  optimize_for: flexibility_over_operational_efficiency

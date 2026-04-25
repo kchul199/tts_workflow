@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/promotion_record.schema.json",
+  "title": "TTS Promotion Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "service_name",
+    "domain",
+    "environment",
+    "architecture_version",
+    "model_version",
+    "checkpoint_path",
+    "snapshot_path",
+    "snapshot_status",
+    "promoted_by",
+    "created_at",
+    "status"
+  ],
+  "properties": {
+    "service_name": { "type": "string" },
+    "domain": { "type": "string" },
+    "environment": {
+      "type": "string",
+      "enum": ["staging", "prod"]
+    },
+    "architecture_version": { "type": "string" },
+    "model_version": { "type": "string" },
+    "checkpoint_path": { "type": "string" },
+    "snapshot_path": { "type": "string" },
+    "snapshot_status": {
+      "type": "string",
+      "enum": ["passed", "failed", "partial", "error"]
+    },
+    "promoted_by": { "type": "string" },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["promoted", "rolled_back"]
+    }
+  }
+}

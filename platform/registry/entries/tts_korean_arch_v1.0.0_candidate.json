@@ -1,0 +1,136 @@
+{
+  "service_name": "korean_tts",
+  "domain": "tts",
+  "architecture_version": "v1.0.0",
+  "status": "candidate",
+  "profile": "base",
+  "description": "First candidate mainline architecture for scratch Korean TTS using factorized representation and NAR flow matching.",
+  "components": {
+    "text_frontend": {
+      "name": "korean_dual_path_frontend",
+      "version": "v1",
+      "impl_path": "services/tts/frontends/korean_text_frontend.py",
+      "config_ref": "config/tts/frontends/korean_dual_path.yaml",
+      "notes": "Supports grapheme and jamo/phoneme dual path."
+    },
+    "representation": {
+      "name": "factorized_codec_representation",
+      "version": "v1",
+      "impl_path": "services/tts/representations/codec_factorized_rep.py",
+      "config_ref": "config/tts/representations/factorized_codec_v1.yaml",
+      "notes": "Base profile starts from codec-backed factorized latent."
+    },
+    "planner": {
+      "name": "transformer_conformer_planner",
+      "version": "v1",
+      "impl_path": "services/tts/planners/transformer_conformer_planner.py",
+      "config_ref": "config/tts/planners/transformer_conformer_v1.yaml"
+    },
+    "generator": {
+      "name": "flow_matching_dit",
+      "version": "v1",
+      "impl_path": "services/tts/generators/flow_matching_dit.py",
+      "config_ref": "config/tts/generators/flow_matching_dit_v1.yaml",
+      "notes": "Primary acoustic generator for base profile."
+    },
+    "speaker_encoder": {
+      "name": "learnable_speaker_encoder",
+      "version": "v1",
+      "impl_path": "services/tts/speaker_encoders/learnable_speaker_encoder.py",
+      "config_ref": "config/tts/speaker_encoders/learnable_speaker_v1.yaml"
+    },
+    "decoder": {
+      "name": "codec_decoder",
+      "version": "v1",
+      "impl_path": "services/tts/decoders/codec_decoder.py",
+      "config_ref": "config/tts/decoders/codec_decoder_v1.yaml"
+    },
+    "sampler": {
+      "name": "offline_reduced_step_sampler",
+      "version": "v1",
+      "impl_path": "services/tts/samplers/offline_sampler.py",
+      "config_ref": "config/tts/samplers/offline_reduced_step_v1.yaml",
+      "notes": "Offline base-profile sampler, not yet streaming-optimized."
+    },
+    "post_training": {
+      "name": "reward_optimization_stage",
+      "version": "v1",
+      "impl_path": "services/tts/recipes/posttrain_reward_opt.py",
+      "config_ref": "config/tts/recipes/posttrain_reward_opt_v1.yaml",
+      "notes": "Optional post-training with ASR/speaker-sim guided optimization."
+    }
+  },
+  "capabilities": {
+    "streaming_supported": false,
+    "zero_shot_supported": true,
+    "multi_speaker_supported": true,
+    "style_control_supported": true,
+    "emotion_control_supported": false,
+    "voice_cloning_supported": true
+  },
+  "representation_metadata": {
+    "sample_rate": 24000,
+    "frame_rate": 50.0,
+    "representation_type": "factorized_codec",
+    "tokenizer_version": "tok_v1",
+    "codebooks": 8,
+    "latent_dim": 512
+  },
+  "training_context": {
+    "dataset_version": "kss_curated_v1",
+    "eval_suite_version": "tts_eval_suite_v1",
+    "recipe_version": "recipe_flowmatch_base_v1",
+    "config_path": "config/config.yaml",
+    "code_ref": "git:research/gen-flowmatch-base@rfc001",
+    "seed": 42
+  },
+  "benchmarks": {
+    "offline_metrics": {
+      "cer": 0.086,
+      "speaker_similarity": 0.781,
+      "mos_proxy": 4.08,
+      "style_adherence": 0.73
+    },
+    "runtime_metrics": {
+      "rtf": 0.24,
+      "p95_latency_ms": 1780,
+      "gpu_memory_peak_gb": 15.2
+    },
+    "stability_metrics": {
+      "nan_rate": 0.0,
+      "collapse_rate": 0.012,
+      "prompt_sensitivity_variance": 0.08
+    }
+  },
+  "promotion": {
+    "source": "promotion_gate",
+    "approval_required": true,
+    "approvers": [
+      "principal_mlops_architect",
+      "ai_platform_lead",
+      "tts_domain_lead",
+      "qa_reviewer"
+    ],
+    "notes": "Candidate promotion requested after RFC-001 review and tts_mainline_gate v1 pass."
+  },
+  "references": [
+    {
+      "label": "RFC-001",
+      "url": "https://example.local/docs/17_FIRST_RFC_EXAMPLE"
+    },
+    {
+      "label": "Architecture Review Example",
+      "url": "https://example.local/docs/18_FIRST_ARCHITECTURE_REVIEW_EXAMPLE"
+    },
+    {
+      "label": "F5-TTS",
+      "url": "https://arxiv.org/abs/2410.06885"
+    },
+    {
+      "label": "NaturalSpeech 3",
+      "url": "https://arxiv.org/abs/2403.03100"
+    }
+  ],
+  "created_at": "2026-04-20T10:00:00Z",
+  "updated_at": "2026-04-20T10:00:00Z"
+}

@@ -1,0 +1,8 @@
+{
+  "environment": "prod",
+  "service_name": "korean_tts",
+  "domain": "tts",
+  "updated_at": "2026-04-23T00:00:00+00:00",
+  "active_release": null,
+  "history": []
+}

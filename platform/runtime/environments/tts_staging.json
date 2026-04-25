@@ -1,0 +1,13 @@
+{
+  "environment": "staging",
+  "service_name": "korean_tts",
+  "domain": "tts",
+  "updated_at": "2026-04-23T12:38:24.561904+00:00",
+  "active_release": {
+    "model_version": "flow_matching_tts_v1_0_0_epoch_0001",
+    "architecture_version": "v1.0.0",
+    "checkpoint_path": "/Users/kchul199/gemini_project/ai_workflow/checkpoints/flow_matching_tts_v1_0_0_epoch_0001.pth",
+    "snapshot_path": "/Users/kchul199/gemini_project/ai_workflow/platform/evaluation/snapshots/tts/latest_candidate.partial.snapshot.json"
+  },
+  "history": []
+}

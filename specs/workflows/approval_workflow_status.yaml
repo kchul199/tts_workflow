@@ -1,0 +1,128 @@
+workflow_name: architecture_approval_workflow
+version: v1
+description: >
+  Approval workflow for architecture changes, RFC acceptance,
+  evaluation gates, and candidate/mainline promotion.
+
+axes:
+  rfc_status:
+    initial: draft
+    states:
+      - draft
+      - review
+      - accepted
+      - rejected
+      - superseded
+    transitions:
+      - from: draft
+        to: review
+      - from: review
+        to: accepted
+      - from: draft
+        to: rejected
+      - from: review
+        to: rejected
+      - from: accepted
+        to: superseded
+
+  review_status:
+    initial: not_started
+    states:
+      - not_started
+      - in_review
+      - changes_requested
+      - approved_with_conditions
+      - approved
+      - blocked
+    transitions:
+      - from: not_started
+        to: in_review
+      - from: in_review
+        to: changes_requested
+      - from: in_review
+        to: approved_with_conditions
+      - from: approved_with_conditions
+        to: approved
+      - from: in_review
+        to: blocked
+
+  evaluation_status:
+    initial: not_started
+    states:
+      - not_started
+      - running
+      - failed
+      - passed
+      - waived
+    transitions:
+      - from: not_started
+        to: running
+      - from: running
+        to: failed
+      - from: running
+        to: passed
+      - from: running
+        to: waived
+
+  promotion_status:
+    initial: research
+    states:
+      - research
+      - candidate
+      - staged
+      - mainline
+      - deprecated
+      - archived
+    transitions:
+      - from: research
+        to: candidate
+      - from: candidate
+        to: staged
+      - from: staged
+        to: mainline
+      - from: candidate
+        to: deprecated
+      - from: staged
+        to: deprecated
+      - from: mainline
+        to: deprecated
+      - from: deprecated
+        to: archived
+
+gates:
+  research_to_candidate:
+    requires:
+      rfc_status: accepted
+      review_status:
+        - approved
+        - approved_with_conditions
+      evaluation_status:
+        - passed
+    notes: >
+      Candidate promotion requires accepted RFC and completed review,
+      plus required offline evaluation pass.
+
+  candidate_to_staged:
+    requires:
+      evaluation_status:
+        - passed
+    artifacts:
+      - architecture_registry_entry
+      - rollback_plan
+      - eval_report
+
+  staged_to_mainline:
+    requires:
+      review_status:
+        - approved
+      evaluation_status:
+        - passed
+    approvals:
+      - principal_mlops_architect
+      - ai_platform_lead
+      - domain_lead
+      - qa_reviewer
+    artifacts:
+      - staging_smoke_test_report
+      - shadow_eval_report
+      - approval_checklist

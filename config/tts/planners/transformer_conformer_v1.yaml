@@ -1,0 +1,14 @@
+name: transformer_conformer_planner
+version: v2
+backbone: transformer_conformer_hybrid
+d_model: 512
+n_heads: 8
+n_layers: 4
+dropout: 0.1
+duration_free: false
+prosody_prediction: true
+planner_hidden_size: 512
+planner_n_layers: 4
+planner_n_heads: 8
+planner_min_total_frames: 10
+planner_max_total_frames: 600

@@ -1,0 +1,7 @@
+name: offline_reduced_step_sampler
+version: v1
+strategy: reduced_step_flow
+steps: 16
+temperature: 1.0
+top_p: null
+streaming_supported: false

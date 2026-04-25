@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/tts_inference_response.schema.json",
+  "title": "TTS Inference Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "status",
+    "model_version",
+    "architecture_version",
+    "runtime_profile",
+    "sample_rate"
+  ],
+  "properties": {
+    "request_id": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["queued", "streaming", "completed", "failed"]
+    },
+    "model_version": { "type": "string" },
+    "architecture_version": { "type": "string" },
+    "runtime_profile": {
+      "type": "string",
+      "enum": ["base", "streaming", "premium", "research"]
+    },
+    "sample_rate": { "type": "integer", "minimum": 8000 },
+    "audio_uri": { "type": "string" },
+    "latency_ms": { "type": "integer", "minimum": 0 },
+    "duration_ms": { "type": "integer", "minimum": 0 },
+    "trace_id": { "type": "string" },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

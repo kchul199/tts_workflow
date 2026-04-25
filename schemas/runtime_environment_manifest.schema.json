@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/runtime_environment_manifest.schema.json",
+  "title": "Runtime Environment Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "environment",
+    "service_name",
+    "domain",
+    "updated_at",
+    "active_release",
+    "history"
+  ],
+  "properties": {
+    "environment": {
+      "type": "string",
+      "enum": ["staging", "prod"]
+    },
+    "service_name": { "type": "string" },
+    "domain": { "type": "string" },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "active_release": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/release" }
+      ]
+    },
+    "history": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/release" }
+    }
+  },
+  "$defs": {
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_version",
+        "architecture_version",
+        "checkpoint_path",
+        "snapshot_path"
+      ],
+      "properties": {
+        "model_version": { "type": "string" },
+        "architecture_version": { "type": "string" },
+        "checkpoint_path": { "type": "string" },
+        "snapshot_path": { "type": "string" }
+      }
+    }
+  }
+}

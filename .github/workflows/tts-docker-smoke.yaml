@@ -1,0 +1,66 @@
+name: tts-docker-smoke
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "Dockerfile"
+      - "src/**"
+      - "services/**"
+      - "config/**"
+      - "schemas/**"
+      - "scripts/run_tts_docker_smoke.py"
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - "src/**"
+      - "services/**"
+      - "config/**"
+      - "schemas/**"
+      - "scripts/run_tts_docker_smoke.py"
+
+jobs:
+  docker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Docker smoke
+        run: |
+          python scripts/run_tts_docker_smoke.py \
+            --tag korean-tts:gha-docker-smoke \
+            --port 8030 \
+            --output-dir runs/gha_docker_smoke \
+            --text "GitHub Actions Docker smoke sentence."
+
+      - name: Publish summary
+        if: always()
+        run: |
+          echo "## TTS Docker Smoke" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f runs/gha_docker_smoke/summary.json ]; then
+            python -c 'import json, pathlib; summary=json.loads(pathlib.Path("runs/gha_docker_smoke/summary.json").read_text(encoding="utf-8")); print(); print(f"- Status: `{summary.get(\"status\", \"unknown\")}`"); print(f"- Base URL: `{summary.get(\"base_url\", \"n/a\")}`"); print(f"- Trace list total: `{summary.get(\"trace_list_total\", 0)}`"); print(f"- Trace event count: `{summary.get(\"trace_event_count\", 0)}`")' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Status: \`summary_missing\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Docker smoke artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tts-docker-smoke-artifacts
+          path: |
+            runs/gha_docker_smoke

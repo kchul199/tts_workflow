@@ -1,0 +1,79 @@
+name: tts-e2e-smoke
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/**"
+      - "services/tts/**"
+      - "config/tts_serve.yaml"
+      - "config/tts_train.yaml"
+      - "config/tts_smoke_train.yaml"
+      - "examples/tts_pcm16_stream_client.py"
+      - "scripts/run_tts_e2e_smoke.py"
+      - "requirements.txt"
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "services/tts/**"
+      - "config/tts_serve.yaml"
+      - "config/tts_train.yaml"
+      - "config/tts_smoke_train.yaml"
+      - "examples/tts_pcm16_stream_client.py"
+      - "scripts/run_tts_e2e_smoke.py"
+      - "requirements.txt"
+
+jobs:
+  tts-e2e-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run fast endpoint and runtime tests
+        run: |
+          python -m unittest \
+            tests/test_tts_serve_endpoints.py \
+            tests/test_tts_runtime_service.py \
+            tests/test_tts_api_models.py \
+            tests/test_tts_runtime_profiles.py \
+            tests/test_flow_matching_generator.py
+
+      - name: Run uvicorn E2E smoke
+        run: |
+          python scripts/run_tts_e2e_smoke.py \
+            --port 8010 \
+            --model-version gha_e2e_smoke \
+            --output-dir runs/gha_e2e_smoke \
+            --text "GitHub Actions TTS E2E smoke sentence."
+
+      - name: Render smoke summary
+        if: always()
+        run: |
+          if [ -f runs/gha_e2e_smoke/summary.json ]; then
+            python scripts/render_tts_smoke_summary.py --summary runs/gha_e2e_smoke/summary.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## TTS Smoke Summary" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Status: \`summary_missing\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload smoke artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tts-e2e-smoke-artifacts
+          path: |
+            runs/gha_e2e_smoke

@@ -1,0 +1,58 @@
+{
+  "version": "v1",
+  "services": [
+    {
+      "service_name": "korean_tts",
+      "domain": "tts",
+      "module_path": "src.serve / services.tts.*",
+      "architecture_version": "v1.0.0",
+      "model_version": "flow_matching_tts_v1_0_0_epoch_0001",
+      "runtime_profiles": ["base", "streaming", "premium", "research"],
+      "maturity": "candidate",
+      "active_environments": ["staging"],
+      "metadata": {
+        "evaluation_snapshot": "platform/evaluation/snapshots/tts/latest_candidate.partial.snapshot.json"
+      }
+    },
+    {
+      "service_name": "korean_stt",
+      "domain": "stt",
+      "module_path": "services.stt.runtime.service",
+      "architecture_version": "v0.1.0",
+      "model_version": "stub",
+      "runtime_profiles": ["batch", "streaming"],
+      "maturity": "scaffold",
+      "active_environments": []
+    },
+    {
+      "service_name": "foundation_llm",
+      "domain": "llm",
+      "module_path": "services.llm.runtime.service",
+      "architecture_version": "v0.1.0",
+      "model_version": "stub",
+      "runtime_profiles": ["sync", "streaming", "tool_calling"],
+      "maturity": "scaffold",
+      "active_environments": []
+    },
+    {
+      "service_name": "ai_callbot",
+      "domain": "callbot",
+      "module_path": "services.callbot.runtime.service",
+      "architecture_version": "v0.1.0",
+      "model_version": "stub",
+      "runtime_profiles": ["realtime", "post_call"],
+      "maturity": "scaffold",
+      "active_environments": []
+    },
+    {
+      "service_name": "knowledge_management",
+      "domain": "kms",
+      "module_path": "services.kms.runtime.service",
+      "architecture_version": "v0.1.0",
+      "model_version": "stub",
+      "runtime_profiles": ["search", "rag_sync"],
+      "maturity": "scaffold",
+      "active_environments": []
+    }
+  ]
+}

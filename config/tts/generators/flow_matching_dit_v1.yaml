@@ -1,0 +1,11 @@
+name: flow_matching_dit
+version: v2
+backbone: dit
+hidden_size: 512
+n_layers: 6
+n_heads: 8
+flow_matching: true
+streaming_ready: false
+conditioning_fusion: ada_ln
+aux_cross_entropy_weight: 0.3
+flow_steps: 24

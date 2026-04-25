@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/service_catalog.schema.json",
+  "title": "AI Service Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "services"],
+  "properties": {
+    "version": { "type": "string" },
+    "services": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/service" }
+    }
+  },
+  "$defs": {
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_name",
+        "domain",
+        "module_path",
+        "architecture_version",
+        "model_version",
+        "runtime_profiles",
+        "maturity"
+      ],
+      "properties": {
+        "service_name": { "type": "string" },
+        "domain": { "type": "string" },
+        "module_path": { "type": "string" },
+        "architecture_version": { "type": "string" },
+        "model_version": { "type": "string" },
+        "runtime_profiles": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "maturity": {
+          "type": "string",
+          "enum": ["production", "candidate", "scaffold", "research"]
+        },
+        "active_environments": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

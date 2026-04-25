@@ -1,0 +1,88 @@
+gate_name: tts_mainline_gate
+domain: tts
+version: v1
+description: >
+  Mainline promotion gate for scratch TTS architectures.
+  Used for candidate -> mainline promotion after offline, runtime,
+  and stability evaluation.
+
+profiles:
+  - base
+  - premium
+
+datasets:
+  offline_eval_set: tts_eval_offline_v1
+  runtime_eval_set: tts_eval_runtime_v1
+  regression_suite: tts_regression_suite_v1
+  shadow_eval_set: tts_shadow_suite_v1
+
+metrics:
+  offline:
+    - name: cer
+      direction: min
+      threshold: 0.10
+      required: true
+      notes: Korean pronunciation accuracy gate
+    - name: speaker_similarity
+      direction: max
+      threshold: 0.75
+      required: true
+      notes: Zero-shot and multi-speaker consistency gate
+    - name: mos_proxy
+      direction: max
+      threshold: 4.00
+      required: true
+      notes: Neural MOS proxy or validated perceptual proxy
+    - name: style_adherence
+      direction: max
+      threshold: 0.70
+      required: false
+      notes: Optional for style-aware releases
+
+  runtime:
+    - name: rtf
+      direction: min
+      threshold: 0.30
+      required: true
+      notes: Real-time factor lower is better
+    - name: p95_latency_ms
+      direction: min
+      threshold: 2000
+      required: true
+      notes: Single request end-to-end latency
+    - name: gpu_memory_peak_gb
+      direction: min
+      threshold: 18
+      required: false
+      notes: Capacity planning guardrail
+
+  stability:
+    - name: nan_rate
+      direction: min
+      threshold: 0.0
+      required: true
+      notes: Training must not diverge
+    - name: collapse_rate
+      direction: min
+      threshold: 0.02
+      required: true
+      notes: Long-form collapse and repetition guard
+    - name: prompt_sensitivity_variance
+      direction: min
+      threshold: 0.10
+      required: false
+      notes: Robustness against noisy or weak prompts
+
+required_suites:
+  - pronunciation_regression
+  - long_form_regression
+  - zero_shot_voice_regression
+  - numeral_date_abbreviation_regression
+
+promotion_policy:
+  must_pass_all_required_metrics: true
+  allow_manual_override: false
+  required_approvals:
+    - ml_lead
+    - qa_reviewer
+  block_on_regression: true

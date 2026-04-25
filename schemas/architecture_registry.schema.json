@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/architecture_registry.schema.json",
+  "title": "TTS Architecture Registry Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "service_name",
+    "domain",
+    "architecture_version",
+    "status",
+    "profile",
+    "components",
+    "capabilities",
+    "training_context",
+    "promotion",
+    "created_at"
+  ],
+  "properties": {
+    "service_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_\\-]*$"
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["tts"]
+    },
+    "architecture_version": {
+      "type": "string",
+      "pattern": "^v[0-9]+(\\.[0-9]+){0,2}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["research", "candidate", "mainline", "deprecated", "archived"]
+    },
+    "profile": {
+      "type": "string",
+      "enum": ["base", "streaming", "premium", "research"]
+    },
+    "description": {
+      "type": "string"
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text_frontend",
+        "representation",
+        "planner",
+        "generator",
+        "speaker_encoder",
+        "decoder",
+        "sampler",
+        "post_training"
+      ],
+      "properties": {
+        "text_frontend": { "$ref": "#/$defs/component" },
+        "representation": { "$ref": "#/$defs/component" },
+        "planner": { "$ref": "#/$defs/component" },
+        "generator": { "$ref": "#/$defs/component" },
+        "speaker_encoder": { "$ref": "#/$defs/component" },
+        "decoder": { "$ref": "#/$defs/component" },
+        "sampler": { "$ref": "#/$defs/component" },
+        "post_training": { "$ref": "#/$defs/component" }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "streaming_supported",
+        "zero_shot_supported",
+        "multi_speaker_supported",
+        "style_control_supported"
+      ],
+      "properties": {
+        "streaming_supported": { "type": "boolean" },
+        "zero_shot_supported": { "type": "boolean" },
+        "multi_speaker_supported": { "type": "boolean" },
+        "style_control_supported": { "type": "boolean" },
+        "emotion_control_supported": { "type": "boolean" },
+        "voice_cloning_supported": { "type": "boolean" }
+      }
+    },
+    "representation_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sample_rate": { "type": "integer", "minimum": 8000 },
+        "frame_rate": { "type": "number", "exclusiveMinimum": 0 },
+        "representation_type": {
+          "type": "string",
+          "enum": [
+            "mel",
+            "codec_tokens",
+            "factorized_codec",
+            "scalar_latent",
+            "semi_factorized_latent",
+            "continuous_latent",
+            "tokenizer_free"
+          ]
+        },
+        "tokenizer_version": { "type": "string" },
+        "codebooks": { "type": "integer", "minimum": 1 },
+        "latent_dim": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "training_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_version", "recipe_version", "config_path", "code_ref"],
+      "properties": {
+        "dataset_version": { "type": "string" },
+        "eval_suite_version": { "type": "string" },
+        "recipe_version": { "type": "string" },
+        "config_path": { "type": "string" },
+        "code_ref": { "type": "string" },
+        "seed": { "type": "integer" }
+      }
+    },
+    "benchmarks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offline_metrics": { "$ref": "#/$defs/metrics" },
+        "runtime_metrics": { "$ref": "#/$defs/metrics" },
+        "stability_metrics": { "$ref": "#/$defs/metrics" }
+      }
+    },
+    "promotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "approval_required"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["manual", "research_benchmark", "shadow_eval", "promotion_gate"]
+        },
+        "approval_required": { "type": "boolean" },
+        "approvers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "url"],
+        "properties": {
+          "label": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "impl_path"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "impl_path": { "type": "string" },
+        "config_ref": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["number", "string", "boolean"]
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+seed: 42
+
+service:
+  service_config_name: korean_tts_base
+  architecture_version: v1.0.0
+  runtime_profile_default: base
+
+model:
+  n_phonemes: 128
+  n_audio_tokens: 1024
+  n_codebooks: 8
+  d_model: 512
+  s1_layers: 12
+  s1_heads: 8
+  s2_layers: 6
+  s2_heads: 8
+  max_prompt_len: 225
+  sample_rate: 24000
+  frame_rate: 50.0
+  flow_hidden_size: 512
+  flow_n_layers: 6
+  flow_n_heads: 8
+  flow_steps: 24
+  flow_aux_ce_weight: 0.3
+  flow_max_positions: 2048
+  duration_ratio: 6.0
+  speaker_feature_dim: 1
+  dropout: 0.1
+  planner_hidden_size: 512
+  planner_n_layers: 4
+  planner_n_heads: 8
+  planner_dropout: 0.1
+  planner_max_positions: 1024
+  planner_min_total_frames: 10
+  planner_max_total_frames: 600
+  planner_duration_loss_weight: 0.2
+
+train:
+  batch_size: 4
+  val_ratio: 0.1
+  accumulation_steps: 8
+  lr: 0.0001
+  weight_decay: 0.01
+  epochs: 200
+  label_smoothing: 0.1
+  checkpoint_interval: 10
+  early_stopping_patience: 20
+
+dataset:
+  transcript_path: "data/transcript.v.1.4.txt"
+  token_dir: "data/tokens"
+
+logging:
+  project_name: "korean-tts-mainline"
+  log_dir: "runs/ko_tts_mainline"
+  checkpoint_dir: "checkpoints"
+  sample_text: "트렌드 적응형 메인라인 TTS 아키텍처 샘플입니다."

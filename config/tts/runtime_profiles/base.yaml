@@ -1,0 +1,12 @@
+name: base
+streaming: false
+sampler_name: offline_reduced_step_sampler
+sampler_steps: 16
+target_p95_latency_ms: 2000
+max_context_seconds: 30
+chunk_seconds: null
+overlap_seconds: null
+enable_cache: false
+metadata:
+  target_use_case: general_tts
+  optimize_for: balanced_quality_and_latency

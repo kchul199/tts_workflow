@@ -1,0 +1,79 @@
+gate_name: tts_candidate_gate
+domain: tts
+version: v1
+description: >
+  Candidate promotion gate for the current scratch TTS stack.
+  Focuses on metrics we can measure today in the local training and serving path.
+
+profiles:
+  - base
+  - streaming
+
+datasets:
+  offline_eval_set: kss_candidate_offline_v1
+  runtime_eval_set: tts_candidate_runtime_v1
+  regression_suite: tts_candidate_smoke_regression_v1
+
+metrics:
+  offline:
+    - name: mcd_like
+      direction: min
+      threshold: 150.0
+      required: true
+      notes: Bootstrap acoustic proxy gate for local candidate promotion
+    - name: speaker_similarity
+      direction: max
+      threshold: 0.8
+      required: true
+      notes: WavLM-based zero-shot speaker similarity threshold
+    - name: cer
+      direction: min
+      threshold: 0.35
+      required: false
+      notes: Optional when ASR dependencies are available
+
+  runtime:
+    - name: health_ready
+      direction: max
+      threshold: 1
+      required: true
+      notes: Health endpoint must report ready
+    - name: sync_trace_event_count
+      direction: max
+      threshold: 3
+      required: true
+      notes: Sync path must persist request/generation/response trace events
+    - name: stream_trace_event_count
+      direction: max
+      threshold: 3
+      required: true
+      notes: Streaming path must persist request/chunk/decode trace events
+    - name: stream_byte_length
+      direction: max
+      threshold: 1024
+      required: true
+      notes: Streaming response must contain non-trivial audio
+    - name: sync_latency_ms
+      direction: min
+      threshold: 15000
+      required: false
+      notes: Soft latency guardrail for local smoke environments
+
+  stability:
+    - name: e2e_smoke_pass
+      direction: max
+      threshold: 1
+      required: true
+      notes: Uvicorn smoke run must succeed end-to-end
+    - name: trace_lookup_pass
+      direction: max
+      threshold: 1
+      required: true
+      notes: Trace lookup API must return both sync and stream traces
+
+promotion_policy:
+  must_pass_all_required_metrics: true
+  allow_manual_override: false
+  required_approvals:
+    - ml_lead
+  block_on_regression: true

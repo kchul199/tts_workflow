@@ -1,0 +1,20 @@
+defaults:
+  - /tts/frontends: korean_dual_path
+  - /tts/representations: factorized_codec_v1
+  - /tts/planners: transformer_conformer_v1
+  - /tts/generators: flow_matching_dit_v1
+  - /tts/speaker_encoders: learnable_speaker_v1
+  - /tts/decoders: codec_decoder_v1
+  - /tts/samplers: offline_reduced_step_v1
+  - /tts/recipes: posttrain_reward_opt_v1
+  - /tts/runtime_profiles: base
+
+service:
+  name: korean_tts
+  domain: tts
+  architecture_version: v1.0.0
+  profile: base
+
+governance:
+  architecture_registry_entry: platform/registry/entries/tts_korean_arch_v1.0.0_candidate.json
+  eval_gate_spec: specs/eval_gates/tts_mainline_gate.yaml

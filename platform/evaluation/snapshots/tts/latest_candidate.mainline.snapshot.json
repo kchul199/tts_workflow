@@ -1,0 +1,132 @@
+{
+  "service_name": "korean_tts",
+  "domain": "tts",
+  "architecture_version": "v1.0.0",
+  "model_version": "flow_matching_tts_v1_0_0_epoch_0001",
+  "checkpoint_path": "/Users/kchul199/gemini_project/ai_workflow/checkpoints/flow_matching_tts_v1_0_0_epoch_0001.pth",
+  "gate_name": "tts_mainline_gate",
+  "gate_version": "v1",
+  "status": "failed",
+  "created_at": "2026-04-24T03:33:59.600456+00:00",
+  "metrics": {
+    "offline": {
+      "mcd_like": 117.25291442871094
+    },
+    "runtime": {},
+    "stability": {}
+  },
+  "gates": [
+    {
+      "name": "cer",
+      "required": true,
+      "status": "unavailable",
+      "actual": null,
+      "threshold": 0.1,
+      "direction": "min",
+      "notes": "Korean pronunciation accuracy gate"
+    },
+    {
+      "name": "speaker_similarity",
+      "required": true,
+      "status": "unavailable",
+      "actual": null,
+      "threshold": 0.75,
+      "direction": "max",
+      "notes": "Zero-shot and multi-speaker consistency gate"
+    },
+    {
+      "name": "mos_proxy",
+      "required": true,
+      "status": "unavailable",
+      "actual": null,
+      "threshold": 4.0,
+      "direction": "max",
+      "notes": "Neural MOS proxy or validated perceptual proxy"
+    },
+    {
+      "name": "style_adherence",
+      "required": false,
+      "status": "unavailable",
+      "actual": null,
+      "threshold": 0.7,
+      "direction": "max",
+      "notes": "Optional for style-aware releases"
+    },
+    {
+      "name": "rtf",
+      "required": true,
+      "status": "unavailable",
+      "actual": null,
+      "threshold": 0.3,
+      "direction": "min",
+      "notes": "Real-time factor lower is better"
+    },
+    {
+      "name": "p95_latency_ms",
+      "required": true,
+      "status": "unavailable",
+      "actual": null,
+      "threshold": 2000,
+      "direction": "min",
+      "notes": "Single request end-to-end latency"
+    },
+    {
+      "name": "gpu_memory_peak_gb",
+      "required": false,
+      "status": "unavailable",
+      "actual": null,
+      "threshold": 18,
+      "direction": "min",
+      "notes": "Capacity planning guardrail"
+    },
+    {
+      "name": "nan_rate",
+      "required": true,
+      "status": "unavailable",
+      "actual": null,
+      "threshold": 0.0,
+      "direction": "min",
+      "notes": "Training must not diverge"
+    },
+    {
+      "name": "collapse_rate",
+      "required": true,
+      "status": "unavailable",
+      "actual": null,
+      "threshold": 0.02,
+      "direction": "min",
+      "notes": "Long-form collapse and repetition guard"
+    },
+    {
+      "name": "prompt_sensitivity_variance",
+      "required": false,
+      "status": "unavailable",
+      "actual": null,
+      "threshold": 0.1,
+      "direction": "min",
+      "notes": "Robustness against noisy or weak prompts"
+    }
+  ],
+  "artifacts": {
+    "acoustic_report": "/Users/kchul199/gemini_project/ai_workflow/runs/mainline_gate_check/flow_matching_tts_v1_0_0_epoch_0001/acoustic_report.json",
+    "semantic_report": null,
+    "smoke_summary": null,
+    "snapshot_path": "/Users/kchul199/gemini_project/ai_workflow/platform/evaluation/snapshots/tts/latest_candidate.mainline.snapshot.json"
+  },
+  "metadata": {
+    "skipped_gates": {
+      "acoustic": false,
+      "semantic": true,
+      "smoke": true
+    },
+    "promotion_policy": {
+      "must_pass_all_required_metrics": true,
+      "allow_manual_override": false,
+      "required_approvals": [
+        "ml_lead",
+        "qa_reviewer"
+      ],
+      "block_on_regression": true
+    }
+  }
+}

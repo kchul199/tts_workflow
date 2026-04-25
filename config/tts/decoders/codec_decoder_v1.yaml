@@ -1,0 +1,5 @@
+name: codec_decoder
+version: v1
+decoder_type: neural_codec
+sample_rate: 24000
+supports_streaming_decode: false

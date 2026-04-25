@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/tts_trace_event.schema.json",
+  "title": "TTS Trace Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trace_id",
+    "request_id",
+    "service_name",
+    "event_type",
+    "timestamp"
+  ],
+  "properties": {
+    "trace_id": { "type": "string" },
+    "request_id": { "type": "string" },
+    "span_id": { "type": "string" },
+    "parent_span_id": { "type": "string" },
+    "service_name": { "type": "string" },
+    "domain": {
+      "type": "string",
+      "enum": ["tts"]
+    },
+    "architecture_version": { "type": "string" },
+    "model_version": { "type": "string" },
+    "runtime_profile": { "type": "string" },
+    "representation_type": { "type": "string" },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "request_received",
+        "frontend_encoded",
+        "speaker_encoded",
+        "ssml_parsed",
+        "ssml_rendered",
+        "planner_finished",
+        "generation_finished",
+        "decode_finished",
+        "response_sent",
+        "feedback_submitted",
+        "error"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["number", "integer", "string", "boolean"]
+      }
+    },
+    "tags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["string", "number", "boolean"]
+      }
+    }
+  }
+}
